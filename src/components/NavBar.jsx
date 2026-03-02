@@ -1,35 +1,31 @@
+import { Link, NavLink } from 'react-router-dom';
 import CartWidget from './CartWidget';
 
 const NavBar = () => {
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav className="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary">
             <div className="container-fluid">
-                {/* Logo */}
-                <a className="navbar-brand" href="#">Mi E-Commerce</a>
+                <Link className="navbar-brand" to="/">Mi E-Commerce</Link>
 
-                {/* Botón de menú hamburguesa (para vista mobile) */}
-                <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span className="navbar-toggler-icon"></span>
                 </button>
 
-                {/* Enlaces de Navegación */}
                 <div className="collapse navbar-collapse" id="navbarNav">
                     <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                         <li className="nav-item">
-                            <a className="nav-link active" aria-current="page" href="#">Inicio</a>
+                            <NavLink className={({isActive}) => isActive ? "nav-link active fw-bold" : "nav-link"} to="/">Inicio</NavLink>
                         </li>
                         <li className="nav-item">
-                            <a className="nav-link" href="#">Celulares</a>
+                            <NavLink className={({isActive}) => isActive ? "nav-link active fw-bold" : "nav-link"} to="/category/celulares">Celulares</NavLink>
                         </li>
                         <li className="nav-item">
-                            <a className="nav-link" href="#">Tablets</a>
+                            <NavLink className={({isActive}) => isActive ? "nav-link active fw-bold" : "nav-link"} to="/category/tablets">Tablets</NavLink>
                         </li>
                         <li className="nav-item">
-                            <a className="nav-link" href="#">Notebooks</a>
+                            <NavLink className={({isActive}) => isActive ? "nav-link active fw-bold" : "nav-link"} to="/category/notebooks">Notebooks</NavLink>
                         </li>
                     </ul>
-                    
-                    {/* CartWidget a la derecha */}
                     <CartWidget />
                 </div>
             </div>

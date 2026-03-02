@@ -1,16 +1,28 @@
-// Este contenedor recibirá una prop llamada greeting para mostrar el mensaje de bienvenida.
+import { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { getProducts, getProductsByCategory } from '../asyncMock';
+import ItemList from './ItemList';
 
 const ItemListContainer = ({ greeting }) => {
+    const [products, setProducts] = useState([]);
+    const { categoryId } = useParams();
+
+    useEffect(() => {
+        const asyncFunc = categoryId ? getProductsByCategory : getProducts;
+
+        asyncFunc(categoryId)
+            .then(response => {
+                setProducts(response);
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    }, [categoryId]); 
+
     return (
-        <div className="container mt-5">
-            <div className="row justify-content-center">
-                <div className="col-md-8 text-center">
-                    {/* Usamos un 'alert' para destacar el mensaje */}
-                    <div className="alert alert-info shadow-sm" role="alert">
-                        <h2 className="fs-4 m-0">{greeting}</h2>
-                    </div>
-                </div>
-            </div>
+        <div>
+            <h2 className="text-center mb-4 text-light">{greeting}</h2>
+            <ItemList products={products} />
         </div>
     );
 };

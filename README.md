@@ -1,16 +1,16 @@
-# React + Vite
+# E-Commerce React - Proyecto Final
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Descripción
+Single Page Application (SPA) de un e-commerce desarrollada con React para el curso de Frontend, conectada a una base de datos en la nube.
 
-Currently, two official plugins are available:
+## Tecnologías utilizadas
+* **React JS** (Vite)
+* **React Router DOM** (Navegación y ruteo)
+* **Context API** (Gestión de estado global del carrito)
+* **Firebase / Firestore** (Base de datos para catálogo y órdenes)
+* **Bootstrap** (UI y estilos)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Instrucciones para ejecutar
+1. Clonar el repositorio.
+2. Abrir la terminal y ejecutar `npm install` para instalar las dependencias.
+3. Ejecutar `npm run dev` para iniciar el servidor local.

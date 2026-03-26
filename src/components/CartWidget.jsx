@@ -1,17 +1,24 @@
-// Este componente renderiza el ícono del carrito y la burbuja de notificación
+import { useContext } from 'react';
+import { CartContext } from '../context/CartContext';
+import { Link } from 'react-router-dom';
 
 const CartWidget = () => {
+    // Consumimos la cantidad total del contexto
+    const { totalQuantity } = useContext(CartContext);
+
+    // Si no hay items, no renderizamos el widget 
+    if (totalQuantity === 0) {
+        return null;
+    }
+
     return (
         <div className="d-flex align-items-center">
-            <button className="btn btn-outline-light position-relative">
-                {/* Ícono de carrito */}
+            <Link to="/cart" className="btn btn-outline-light position-relative">
                 🛒
-                {/* Burbuja de notificación */}
                 <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                    5
-                    <span className="visually-hidden">productos en el carrito</span>
+                    {totalQuantity}
                 </span>
-            </button>
+            </Link>
         </div>
     );
 };

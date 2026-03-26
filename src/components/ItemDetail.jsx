@@ -1,6 +1,23 @@
+import { useState, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import ItemCount from './ItemCount';
+import { CartContext } from '../context/CartContext';
 
-const ItemDetail = ({ name, img, category, description, price, stock }) => {
+const ItemDetail = ({ id, name, img, category, description, price, stock }) => {
+    // Estado local para saber si ya se agregó algo
+    const [quantityAdded, setQuantityAdded] = useState(0);
+    
+    // Traemos la función para agregar al carrito global
+    const { addItem } = useContext(CartContext);
+
+    const handleOnAdd = (quantity) => {
+        setQuantityAdded(quantity);
+        
+        // Armamos el objeto producto para mandarlo al contexto
+        const item = { id, name, price };
+        addItem(item, quantity);
+    };
+
     return (
         <div className="card text-bg-dark border-light mb-3" style={{ maxWidth: '800px' }}>
             <div className="row g-0">
@@ -14,9 +31,12 @@ const ItemDetail = ({ name, img, category, description, price, stock }) => {
                         <p className="card-text">{description}</p>
                         <h4 className="card-text">${price}</h4>
                         
-                        {/* Aquí integramos el ItemCount */}
                         <div className="mt-4">
-                            <ItemCount initial={1} stock={stock} onAdd={(quantity) => console.log('Cantidad agregada', quantity)} />
+                            {quantityAdded > 0 ? (
+                                <Link to="/cart" className="btn btn-primary w-100">Terminar compra</Link>
+                            ) : (
+                                <ItemCount initial={1} stock={stock} onAdd={handleOnAdd} />
+                            )}
                         </div>
                     </div>
                 </div>
